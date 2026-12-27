@@ -1,0 +1,165 @@
+/* ============================================================
+   静态克隆站补充样式（原站样式在 app-default.css 中，本文件只补充
+   静态化后需要接管/修补的交互样式）
+   ============================================================ */
+
+/* ---------- 1. 首页轮播（静态重建，沿用原 slick 结构与类名） ---------- */
+#cr-banner-track {
+    display: flex !important;
+    width: 100% !important;
+    transition: transform .5s ease !important;
+    will-change: transform;
+    opacity: 1;
+}
+#cr-banner-track > .slick-slide {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    float: none !important;
+    height: auto !important;
+    pointer-events: auto;
+}
+#cr-banner-track .index-module_banner-item_RY8IKx_xedu {
+    width: 100%;
+    height: 0;
+    padding-bottom: 26.45833%;
+    position: relative;
+    overflow: hidden;
+}
+#cr-banner-slider .slick-arrow {
+    cursor: pointer;
+}
+#cr-banner-slider .slick-arrow.slick-disabled {
+    opacity: .35;
+    cursor: default;
+}
+#cr-banner-dots .index-module_dot_QUFQpq_xedu {
+    transition: width .4s, background-color .2s;
+}
+
+/* 轮播“列表”展开面板 */
+.index-module_extra-wrap_yUnQQc_xedu {
+    position: relative;
+    z-index: 20;
+}
+.cr-banner-list {
+    display: none;
+    position: absolute;
+    left: 50%;
+    bottom: 46px;
+    transform: translateX(-50%);
+    width: 680px;
+    max-width: 92vw;
+    max-height: 328px;
+    overflow: auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .16);
+    padding: 10px 12px;
+    z-index: 9999;
+    box-sizing: border-box;
+}
+.cr-banner-list.open {
+    display: block;
+}
+.cr-banner-list-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 10px;
+}
+.cr-banner-list-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+    color: #333;
+    text-align: left;
+}
+.cr-banner-list-item:hover {
+    background: #f3f7ff;
+    color: #1e62ec;
+}
+.cr-banner-list-num {
+    flex: 0 0 auto;
+    min-width: 18px;
+    font-size: 12px;
+    color: #999;
+}
+.cr-banner-list-title {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* ---------- 2. 顶部导航横向滚动 ---------- */
+.index-module_menu_c3KGeL_xedu {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.index-module_menu_c3KGeL_xedu::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+/* ---------- 3. 返回顶部 ---------- */
+.fish-back-top {
+    display: none;
+}
+.fish-back-top.cr-show {
+    display: block;
+}
+.fish-back-top .index-module_back-top_oudQXW_xedu {
+    cursor: pointer;
+}
+
+/* ---------- 4. “育小苗”悬浮入口（原站为 lottie 动画，这里用原版帧静态图） ---------- */
+.ai-assistant-entrance {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.ai-assistant-entrance .cr-mascot-img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .08));
+    animation: cr-mascot-bob 2.6s ease-in-out infinite;
+}
+@keyframes cr-mascot-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+.ai-assistant-day-tip-close {
+    cursor: pointer;
+}
+
+/* ---------- 6. 页面最底部的隐藏入口（透明，可点击） ---------- */
+.index-module_footer-wrapper_lx3Sqn_xedu {
+    position: relative;
+}
+#cr-secret-entry {
+    position: absolute;
+    left: 50%;
+    bottom: 4px;
+    width: 72px;
+    height: 36px;
+    margin-left: -36px;
+    display: block;
+    z-index: 99;
+    opacity: 0;
+    cursor: default;
+    -webkit-tap-highlight-color: transparent;
+}
+/* ---------- 7. 课程教学：非当前学段不显示标签（与官网一致，仅展开的学段显示年级/学科标签） ---------- */
+.index-module_class-container_vIPEws_xedu .index-module_tag-panel_hp6COa_xedu:not(.index-module_current_l5mSDC_xedu) .index-module_tag-panel-item-tags_pUn0F1_xedu {
+    display: none;
+}

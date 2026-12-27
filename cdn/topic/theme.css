@@ -1,0 +1,83 @@
+/* 顶部条 - 背景色 */
+#theme .theme-bar {
+  background: linear-gradient(0deg, #DD1716 0%, #E95E51 100%);
+  backdrop-filter: blur(20px);
+}
+
+/* 顶部条 - 最左侧的门户logo：hover 背景色 */
+#theme .theme-bar .theme-portal-logo-wrap:hover {
+  background-color: rgba(0, 0, 0, 0.20);
+}
+
+/* 顶部条 - 最左侧的门户logo */
+#theme .theme-bar .theme-portal-logo-wrap .theme-portal-logo {
+  background-image: url('//topic.ykt.cbern.com.cn/web/ncet-xedu/config/20260217/img/portal-logo.png');
+}
+
+/* 顶部条 - 平台选择下拉箭头 */
+#theme .theme-bar .theme-arrow {
+  color: #fff;
+}
+
+/* 顶部条 - 平台选择下拉箭头 hover */
+#theme .theme-bar .theme-arrow:hover {
+  color: #1E62EC;
+}
+
+/* 顶部条 - 中小学logo */
+#theme .theme-bar .theme-zxx-logo {
+  background-image: url('//topic.ykt.cbern.com.cn/web/ncet-xedu/config/20260217/img/zxx-logo.png');
+}
+
+/* 顶部条 - 客户端下载 */
+#theme .theme-bar .theme-download-pc {
+  color: #1E62EC;
+  background: rgba(255, 255, 255, 0.80);
+}
+
+/* 顶部条 - 手机版、Pad HD版、桌面端：hover 背景色 */
+#theme .theme-bar .theme-download:hover {
+  background: rgba(0, 0, 0, 0.18);
+}
+
+/* 顶部条 - 手机版、Pad HD版、桌面端：图标颜色 */
+#theme .theme-bar .theme-download .theme-download-icon {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* 顶部条 - 手机版、Pad HD版、桌面端：文案颜色 */
+#theme .theme-bar .theme-download .theme-download-title {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* 底部 - 背景色、文本颜色 */
+#theme .theme-footer {
+  background: linear-gradient(0deg, #DD1716 0%, #E95E51 100%);
+  backdrop-filter: blur(20px);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* 底部背景图 */
+#theme .theme-footer .theme-footer-bg {
+  background-image: none;
+}
+
+/* 底部 - 各个平台 */
+#theme .theme-footer .theme-footer-platform-item {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* 底部 - 较深的文本颜色 */
+#theme .theme-footer .theme-footer-dark-text {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* 底部 - 平台logo色 */
+#theme .theme-footer .theme-platform-icon {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* 弹窗关闭按钮 */
+#theme .theme-modal > i  {
+  color: #666666 !important;
+}
