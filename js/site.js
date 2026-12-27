@@ -25,8 +25,8 @@
         var logoImg = headerContent && $('#logo', headerContent);
         if (!headerContent || !headerInner) return;
 
-        var normalLogo = 'img/logo-new-default.ab3fc5da.png';
-        var stickyLogo = 'img/logo-icon.abf693b9.png';
+        var normalLogo = 'img/logo-new-default.ab3fc5da.webp';
+        var stickyLogo = 'img/logo-icon.abf693b9.webp';
         var stickyOn = false;
 
         function setSticky(on) {

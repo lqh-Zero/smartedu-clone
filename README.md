@@ -1,15 +1,16 @@
-# 国家中小学智慧教育平台 · 静态克隆站（GitHub Pages 版）
+# 国家中小学智慧教育平台 · 静态克隆站（GitHub Pages 单页轻量版）
 
 以 `https://basic.smartedu.cn/` 首页为原型制作的**纯静态**高保真克隆页：
 页面结构、样式、原版图片与图标均取自官网首页快照，并补回了轮播、吸顶导航、
 学段切换、温馨提示单选标签等交互（**已移除视频/音频播放功能**）。
 
-页面最底部藏有一个透明入口，点击后进入 `jump.html`（原 `2b2t.fun/111.html`
-的「Catiflytek 跳转小助手」完整页面，120 个跳转卡片与搜索、筛选、自定义、
-随机选一个等功能保持原样）。
+整站只有 **一个页面 `index.html`**：页面最底部藏有一个透明入口，点击后在当前页
+呼出全屏图层「Catiflytek 跳转小助手」（原 `2b2t.fun/111.html` 的全部 120 张跳转卡片，
+搜索、分类筛选、随机选一个、自定义 Intent、复制、深浅主题、设置抽屉、帮助、赞助二维码等
+功能全部保留，排版针对内嵌图层重做）。
 
 - 在线地址：<https://lqh-zero.github.io/smartedu-clone/>
-- 隐藏入口页：<https://lqh-zero.github.io/smartedu-clone/jump.html>
+- 直达跳转助手：<https://lqh-zero.github.io/smartedu-clone/#jump>
 
 > 本目录可直接作为 GitHub Pages 站点根目录使用。
 
@@ -19,25 +20,29 @@
 
 ```
 smartedu-clone/
-├── index.html            # 克隆首页（入口）
-├── jump.html             # 隐藏入口页面：Catiflytek 跳转小助手（功能与 2b2t.fun/111.html 一致）
+├── index.html            # 唯一页面：克隆首页 + 内嵌跳转小助手图层（CSS/HTML/JS 全部内联）
 ├── css/
-│   ├── app-default.css   # 官网首页样式（资源地址已改写为本地相对路径）
+│   ├── app-default.css   # 官网首页样式（已剔除未使用的规则与内联大图，4.8MB → 316KB）
 │   ├── theme.css         # 官网主题样式
-│   ├── iconfont.css      # 官网图标字体样式
-│   └── site.css          # 静态化补充样式（轮播、隐藏入口、学段面板等）
+│   ├── iconfont.css      # 官网图标字体样式（仅保留 woff2）
+│   └── site.css          # 静态化补充样式（轮播、隐藏入口 #cr-secret-entry、学段面板等）
 ├── js/
 │   └── site.js           # 静态化交互脚本（轮播/吸顶/学段切换/单选标签/返回顶部等）
-├── img/                  # 官网首页原版图片（logo、栏目图、温馨提示封面等）
-├── icon/                 # 图标字体文件
-├── cdn/                  # 官网 CDN 图片（栏目图标、轮播大图等素材）
+├── img/                  # 官网首页图片（48 个文件，约 0.4 MB）
+├── icon/                 # 图标字体 iconfont.woff2
+├── cdn/                  # 官网 CDN 图片（265 个文件，约 2.6 MB）
 ├── favicon.ico
 ├── .nojekyll             # 关闭 GitHub Pages 的 Jekyll 处理
 └── README.md
 ```
 
-体积约 12.5 MB（共 328 个文件）：已移除原站 Lottie 动画帧、hls.js 等未引用资源，
-并将 3840px 超大原图等比缩至 1920px 宽后转为 WebP（画质 88），其余小图保持原样。
+整站约 **3.2 MB（325 个文件）**，相比最初的 49 MB 已大幅瘦身：
+
+| 轮次 | 做法 | 体积 |
+| --- | --- | --- |
+| 初始抓取 | 官网首页完整静态化快照 | ≈ 49 MB |
+| 去视频 + 删冗余 | 移除 hls.js、m3u8 地址、播放器弹窗、Lottie 动画帧等 373 个未引用文件；图片转 1920px WebP | 12.5 MB |
+| 再轻量化 | CSS 按实际用到的类名裁剪（22082 → 1983 条规则）；图片按页面实际渲染宽度二次压缩为 WebP；`jump.html` 并入 `index.html` 并删除原文件 | **≈ 3.2 MB** |
 
 ---
 
@@ -71,16 +76,19 @@ python3 -m http.server 8000
 
 ---
 
-## 三、隐藏入口说明
+## 三、隐藏入口说明（单页内嵌图层）
 
 - 位置：**页面最底部（页脚「网站声明 / 管理系统」下方正中）** 有一块
   **72 × 36 px 的全透明按钮**（`#cr-secret-entry`，`opacity: 0`，无文字、无高亮），
   位于页脚版权行的正下方居中位置。
-- 点击该透明区域 → 跳转到 `jump.html`（Catiflytek 跳转小助手）。
-- 也可以直接访问 `/jump.html`。
-- 想调整位置/大小：改 `css/site.css` 末尾 `#cr-secret-entry` 的
-  `left / bottom / width / height` 即可；想换目标页改 `index.html` 里的
-  `<a id="cr-secret-entry" href="jump.html">`。
+- 点击该透明区域（或键盘 Enter / Space）→ 在当前页淡入全屏图层 `#cr-jump-app`
+  （地址栏变为 `#jump`，不跳转新页面）；图层内点「← 返回首页」或按 Esc 关闭图层回到克隆首页。
+- 也可以直接访问 `https://lqh-zero.github.io/smartedu-clone/#jump` 打开。
+- 想调整位置/大小：改 `css/site.css` 中 `#cr-secret-entry` 的
+  `left / bottom / width / height` 即可。
+- 图层代码集中在 `index.html` 的 `<!-- CRJ:START --> … <!-- CRJ:END -->` 之间
+  （`<style id="crj-style">` + `#cr-jump-app` 结构 + `<script id="crj-script">`），
+  改动时整段替换即可。
 
 ---
 
@@ -97,17 +105,33 @@ python3 -m http.server 8000
 | 搜索 | 回车或点放大镜 → 跳转官网搜索页 `basic.smartedu.cn/search?keyword=…` |
 | 登录 / 注册 | 跳转官网统一认证登录页 / 注册页 |
 | 返回顶部 | 滚动后出现，点击平滑回顶 |
+| 隐藏入口 → 跳转小助手 | 底部透明按钮呼出全屏图层，功能清单见下 |
+
+### 跳转小助手（内嵌图层，功能与原 `2b2t.fun/111.html` 一致）
+
+- 欢迎弹窗（每次打开图层都会显示，点「开始使用」进入；页脚可「显示欢迎弹窗」重置）
+- 顶栏：返回首页、标题（连续点击 5 次触发猫雨彩蛋）、方法总数 / 自定义数 / 尝试次数统计、深浅主题切换、设置按钮
+- 搜索框（匹配标题 / 描述 / 路径，支持清除；自动切到「搜索」分类）
+- 分类栏：全部 + 20 个分类（开发者 / 关于 / 无障碍 / 安全 / VPN / APN / 蓝牙 / WiFi / 电池 / 应用 / 显示 / 声音 / 存储 / 定位 / 通知 / 热点 / 账户 / 语言 / 系统 / 搜索 / 自定义），右侧常驻「✨ 随机选一个」
+- 120 张卡片：每张含分类、类型徽标（可跳转 / 部分系统可跳转 / 疑似不可跳转 / 可用 / 部分可用 / 需系统UI）、标题、描述、Intent 命令、「跳转」「复制」「删除（仅自定义）」按钮
+- 「跳转」：`window.location.href` 打开对应 Intent 命令并 toast 提示（含 ID 与随机趣味文案），累计尝试次数、每 10 次里程碑提示
+- 「复制」：复制 Intent 命令（失败自动回退 `execCommand`）
+- 自定义 Intent：填写包名 / 类名 / 标题，实时预览 `intent:#Intent;component=…;end`，保存后加入「自定义」分类（localStorage 键 `customIntentsBeta`，与原站一致，刷新后仍在），可删除
+- 设置抽屉：色相滑块（`userHue`）、卡片缩放滑块（`userScale`）、恢复默认（原地复位）
+- 帮助中心折叠面板、赞助二维码弹层（点击遮罩关闭）
+- 页脚：成功数 / 尝试次数、「显示欢迎弹窗」、作者信息
+- 全部 localStorage 键与原站一致：`customIntentsBeta`、`theme`、`userHue`、`userScale`
 
 ### 说明与已知差异
 
 - 导航、栏目「查看更多」等链接指向官网 `basic.smartedu.cn` 对应频道（本站只有首页）。
 - **视频已去掉**：温馨提示的广播体操视频、护眼音频及播放器弹窗已全部移除，页面内不再包含
   任何 `m3u8` / 视频地址 / hls.js；「温馨提示」模块保留原版封面图与单选标签外观。
-- 大尺寸原图（3840px 轮播图、页头/页脚背景）已等比缩至 1920px 宽并转 WebP，
-  在 1368px 视口下与原图肉眼无差异。
+- 图片为官网原图转为 WebP 并按页面渲染宽度等比压缩（轮播图 1368px 宽，其余按显示宽度 ×1.4，最大 1368px），
+  在常规桌面视口下与原图肉眼无差异；`css/app-default.css` 仅保留页面实际用到的规则与字体声明
+  （DingTalk JinBuTi 字体仍按原站地址在线加载）。
 - 「育小苗」原站是 Lottie 动画，这里用其原版动效帧裁出的静态头像替代。
-- `jump.html` 中有一处来自原站的外链背景图（`fuckiflytek.jkun.cf/picture.jpg`）域名已失效，
-  浏览器控制台会有一条加载失败提示，不影响页面显示与功能。
+- 原 `jump.html` 的外链背景图（`fuckiflytek.jkun.cf/picture.jpg`，域名已失效）在单页版中已不再引用，控制台无报错。
 - 首页轮播、栏目内容为 2026-12-27 抓取的官网首页快照；“今天已有 … 人与你一起学习”为快照时数字。
 
 ---
@@ -116,6 +140,6 @@ python3 -m http.server 8000
 
 - 页面设计、文案、图片、图标等素材均来自**国家中小学智慧教育平台官网**
   （`https://basic.smartedu.cn/`），版权归原平台所有。
-- `jump.html` 内容来自 `https://2b2t.fun/111.html`（Catiflytek 跳转小助手，
+- 跳转小助手内容来自 `https://2b2t.fun/111.html`（Catiflytek 跳转小助手，
   作者 sym / yyb / Floruit），功能与原页面一致。
 - 本项目仅用于学习、交流与演示，请勿用于商业用途或任何冒充官方的场景。
