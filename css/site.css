@@ -163,3 +163,13 @@
 .index-module_class-container_vIPEws_xedu .index-module_tag-panel_hp6COa_xedu:not(.index-module_current_l5mSDC_xedu) .index-module_tag-panel-item-tags_pUn0F1_xedu {
     display: none;
 }
+
+/* ---------- 8. 触屏设备：放大隐藏入口的透明热区，方便手指点中（首页在手机上沿用官网 viewport 1368 等比缩放） ---------- */
+@media (pointer: coarse) {
+    #cr-secret-entry {
+        width: 180px;
+        height: 120px;
+        margin-left: -90px;
+        bottom: 0;
+    }
+}

@@ -22,6 +22,9 @@
 
 
 
+
+
+
 <!-- CRJ:START -->
 <style id="crj-style">/* ===== 跳转小助手（单页内嵌层，原 jump.html / Catiflytek 跳转小助手 V4.0） ===== */
 #cr-jump-app{position:fixed;inset:0;z-index:2147483000;overflow-y:auto;overflow-x:hidden;
@@ -127,16 +130,6 @@
 #cr-jump-app .crj-qr-btn:hover{border-color:var(--accent)!important;color:var(--accent)}
 #cr-jump-app .crj-credit{text-align:center;font-size:12px;color:var(--sub);margin-top:16px}
 
-/* 欢迎弹窗 */
-#cr-jump-app .crj-welcome{position:fixed;inset:0;z-index:2147483300;background:rgba(15,18,35,.5);backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px}
-#cr-jump-app .crj-modal{width:min(520px,100%);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 24px;text-align:center;box-shadow:0 30px 80px rgba(10,14,40,.35);animation:crj-pop .25s ease-out}
-@keyframes crj-pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
-#cr-jump-app .crj-emoji{font-size:44px;line-height:1.2}
-#cr-jump-app .crj-modal h2{font-size:20px;margin:8px 0 10px}
-#cr-jump-app .crj-modal p{font-size:13px;color:var(--sub);line-height:1.8}
-#cr-jump-app .crj-modal button{margin-top:18px;padding:10px 34px;border-radius:999px;background:var(--accent)!important;color:#fff!important;font-weight:700;font-size:15px;box-shadow:0 8px 22px hsl(var(--user-accent-h) 85% 55% / .4)}
-#cr-jump-app .crj-modal button:hover{filter:brightness(1.08)}
-
 /* 二维码弹层 */
 #cr-jump-app .crj-qr-layer{position:fixed;inset:0;z-index:2147483200;background:rgba(10,14,30,.45);backdrop-filter:blur(4px);display:grid;place-items:center;padding:18px}
 #cr-jump-app .crj-qr-pop{background:var(--card);border-radius:20px;padding:18px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}
@@ -170,15 +163,6 @@
   #cr-jump-app .crj-brand{order:3;flex-basis:100%}
 }</style>
 <div id="cr-jump-app" hidden>
-  <div class="crj-welcome" id="crj-welcome" hidden>
-    <div class="crj-modal" role="dialog" aria-modal="true" aria-label="Catiflytek 跳转小助手">
-      <div class="crj-emoji">🐱✨</div>
-      <h2>Catiflytek 跳转小助手</h2>
-      <p>本程序由 <strong>sym</strong>，<strong>yyb</strong>，<strong>Floruit</strong> 开发测试<br>关于近期某人视频号上的盗取方法行为做出说明：不要相信非官方发布的视频，如果你来自B站世遇の梦或者我们官方的人，请不必继续看，点击"开始使用"继续，目前的盗取方法的人：kipfel忠诚者，官方QQ交流群：1060411657<br>感谢您的支持与信任！喵~</p>
-      <button type="button" id="crj-start">✨ 开始使用 ✨</button>
-    </div>
-  </div>
-
   <div class="crj-panel" role="dialog" aria-modal="true" aria-label="Catiflytek 跳转小助手">
     <header class="crj-head">
       <button type="button" class="crj-back" id="crj-back">← 返回首页</button>
@@ -244,7 +228,7 @@
     <div class="crj-foot">
       <div><span id="crj-success">0</span> 成功 · <span id="crj-total-attempts">0</span> 尝试</div>
       <div>sym &amp; yyb &amp; Floruit</div>
-      <div>© 2026 Catiflytek <button type="button" class="crj-link" id="crj-reset-welcome">🔄 显示欢迎弹窗</button></div>
+      <div>© 2026 Catiflytek</div>
     </div>
 
     <div class="crj-bottom">
@@ -306,7 +290,7 @@
     });
 
     var cardsEl = $('crj-cards'), toastEl = $('crj-toast'), searchEl = $('crj-search'), clearEl = $('crj-clear');
-    var welcomeEl = $('crj-welcome'), qrLayer = $('crj-qr-layer'), drawer = $('crj-drawer');
+    var qrLayer = $('crj-qr-layer'), drawer = $('crj-drawer');
     var themeBtn = $('crj-theme'), settingsBtn = $('crj-settings-btn');
     var hueEl = $('crj-hue'), scaleEl = $('crj-scale'), hueVal = $('crj-hue-val'), scaleVal = $('crj-scale-val');
     var pkgEl = $('crj-pkg'), clsEl = $('crj-cls'), descEl = $('crj-desc'), previewEl = $('crj-preview');
@@ -597,13 +581,6 @@
         meow();
     });
 
-    /* ---------- 欢迎弹窗 ---------- */
-    $('crj-start').addEventListener('click', function () { welcomeEl.hidden = true; });
-    $('crj-reset-welcome').addEventListener('click', function () {
-        welcomeEl.hidden = false;
-        toast('🔄 欢迎弹窗已重新显示');
-    });
-
     /* ---------- 彩蛋：标题点 5 下 = 猫猫雨 ---------- */
     var titleClicks = 0, titleTimer = null;
     $('crj-title').addEventListener('click', function () {
@@ -619,10 +596,34 @@
 
     /* ---------- 打开 / 关闭（单页图层） ---------- */
     var secret = document.getElementById('cr-secret-entry');
+    /* ---------- 手机适配：打开图层时临时把 viewport 切到设备宽度（关闭还原为 1368） ---------- */
+    var vpMeta = document.querySelector('meta[name="viewport"]');
+    var isTouchDevice = (function () {
+        try {
+            return (window.matchMedia && matchMedia('(pointer:coarse)').matches) ||
+                /Android|iPhone|iPad|iPod|Mobile|HarmonyOS/i.test(navigator.userAgent || '');
+        } catch (e) { return false; }
+    })();
+    var savedScrollY = 0;
+    function enterMobileView() {
+        if (!isTouchDevice || !vpMeta) return;
+        vpMeta.setAttribute('content', 'width=device-width, initial-scale=1, viewport-fit=cover');
+    }
+    function exitMobileView() {
+        if (!isTouchDevice || !vpMeta) return;
+        vpMeta.setAttribute('content', 'width=1368');
+        var y = savedScrollY;
+        var apply = function () { try { window.scrollTo(0, y); } catch (e) {} };
+        apply();
+        if (window.requestAnimationFrame) requestAnimationFrame(function () { requestAnimationFrame(apply); });
+        setTimeout(apply, 80);
+        setTimeout(apply, 250);
+    }
     function showJump() {
+        if (app.hidden) savedScrollY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
         app.hidden = false;
         document.documentElement.style.overflow = 'hidden';
-        welcomeEl.hidden = false;
+        enterMobileView();
         updatePreview();
         loadCustom();
         render();
@@ -632,7 +633,7 @@
     function hideJump() {
         app.hidden = true;
         document.documentElement.style.overflow = '';
-        welcomeEl.hidden = true;
+        exitMobileView();
         qrLayer.hidden = true;
         drawer.classList.remove('crj-open');
     }
@@ -662,8 +663,8 @@
     document.addEventListener('keydown', function (e) {
         if ((e.key === 'Escape' || e.keyCode === 27) && !app.hidden) {
             if (!qrLayer.hidden) qrLayer.hidden = true;
-            else if (!welcomeEl.hidden) welcomeEl.hidden = true;
             else if (drawer.classList.contains('crj-open')) drawer.classList.remove('crj-open');
+            else { hideJump(); if (location.hash === '#jump') { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; } } }
         }
     });
     if (location.hash === '#jump') showJump();
