@@ -128,6 +128,12 @@ python3 -m http.server 8000
 - **克隆首页**：与官网手机访问时完全一致——`<meta name="viewport" content="width=1368">`，手机上整页等比缩放显示（官网给手机 UA 返回的也是同一份 `width=1368` 桌面页，未做重排），保持「完全原样」。
 - **跳转小助手图层**：在触屏设备（`pointer: coarse` 或移动端 UA）上点隐藏入口时，脚本会把 viewport 临时切为 `width=device-width, initial-scale=1, viewport-fit=cover`，图层按设备宽度重新排版：390/360 宽度下卡片单列、自定义表单竖排、底栏单列，768（iPad 竖屏）下两列；关闭图层后 viewport 还原为 `width=1368` 并恢复原来的滚动位置。桌面端不会触发该切换（始终 `width=1368`）。
 - **隐藏入口热区**：触屏设备上 `#cr-secret-entry` 放大为 180 × 120 px 的透明热区（`css/site.css` 末尾 `@media (pointer: coarse)`），手机上约 50 × 34 pt，方便手指点中。
+- **滚动顺滑化**（`css/site.css` 第 9 节 + `js/site.js`）：
+  - `html, body { overscroll-behavior: none }`：关掉滚动到顶/底时的橡皮筋回弹和 Chrome 下拉刷新；
+  - 触屏设备去掉 `backdrop-filter` 毛玻璃（原样式 32 处，桌面端保留）：滚动时每帧重算背景模糊是手机上最容易掉帧的来源；
+  - 吸顶头部切换阈值加迟滞（向下 >150 吸顶、向上 <90 取消），避免滚动停在阈值附近反复切换 fixed / relative 造成抖动；
+  - 轮播触摸切换改为「横向为主」（`|dx| > 42 且 |dx| > |dy| × 1.5`）：首页在手机上按 0.285 倍缩放，竖向滚动的轻微斜滑会被放大成几十 px 的 dx，以前会误触发轮播翻页；
+  - 跳转层 `#cr-jump-app` 加 `overscroll-behavior: contain` 与 `-webkit-overflow-scrolling: touch`，滚到列表顶/底不再把回弹传给背后页面。
 
 ### 说明与已知差异
 

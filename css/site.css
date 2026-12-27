@@ -173,3 +173,19 @@
         bottom: 0;
     }
 }
+
+/* ---------- 9. 手机 / 触屏滚动顺滑化 ----------
+   ① 关掉滚动到边缘时的橡皮筋回弹与下拉刷新（Chrome 下拉刷新 / iOS 边缘回弹）
+   ② 触屏设备去掉 backdrop-filter 毛玻璃（滚动时每帧重算背景模糊，手机上最容易掉帧的来源） */
+html,
+body {
+    overscroll-behavior-x: none;
+    overscroll-behavior-y: none;
+}
+@media (pointer: coarse) {
+    #root-x-edu-web *,
+    #cr-jump-app * {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+}

@@ -41,7 +41,8 @@
 
         function onScroll() {
             var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-            setSticky(y > 120);
+            /* 迟滞区间（90~150）：避免滚动停在阈值附近时反复切换 fixed / relative 造成抖动 */
+            setSticky(stickyOn ? y > 90 : y > 150);
         }
         window.addEventListener('scroll', onScroll, { passive: true });
         onScroll();
@@ -134,19 +135,26 @@
             wrap.addEventListener('mouseleave', play);
         }
 
-        /* 触摸滑动 */
-        var touchX = null;
+        /* 触摸滑动：只认「横向为主」的滑动（手机上页面是 1368 等比缩放，竖向滚动时手指稍斜
+           就会被放大成几十 px 的 dx，以前会误触发轮播切换；改用 dx 与 dy 比较并提高阈值） */
+        var touchX = null, touchY = null;
         slider.addEventListener('touchstart', function (e) {
-            if (e.touches && e.touches.length === 1) touchX = e.touches[0].clientX;
+            if (e.touches && e.touches.length === 1) {
+                touchX = e.touches[0].clientX;
+                touchY = e.touches[0].clientY;
+            }
             stop();
         }, { passive: true });
         slider.addEventListener('touchend', function (e) {
             if (touchX === null) return;
-            var dx = (e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : touchX) - touchX;
-            touchX = null;
-            if (Math.abs(dx) > 42) { if (dx < 0) next(); else prev(); }
+            var t = e.changedTouches && e.changedTouches[0];
+            var dx = (t ? t.clientX : touchX) - touchX;
+            var dy = (t && touchY !== null ? t.clientY : touchY) - touchY;
+            touchX = null; touchY = null;
+            if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.5) { if (dx < 0) next(); else prev(); }
             play();
         }, { passive: true });
+        slider.addEventListener('touchcancel', function () { touchX = null; touchY = null; play(); }, { passive: true });
 
         render();
         play();
